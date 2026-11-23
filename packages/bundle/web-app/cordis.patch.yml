@@ -190,7 +190,7 @@
     # by the web-runtime row below through the fallback seat. Routing and
     # browser-facing asset paths do not depend on the advertised URL, which the
     # web-runtime row owns; Connection reads trust authorities from webStartup.
-    # A wildcard bind is only reachable from the CLI together with --auth-user.
+    # This row rejects wildcard binds.
     - id: webserver
       name: '@deepseek-ai/dsh-host-webserver'
       inject: [webStartup]
@@ -254,8 +254,6 @@
         # deployment values, for example: ['app.internal', ...ctx.webStartup.trustedHosts].
         # The listener's bind IP is accepted separately from this list.
         trustedHosts: !!js ctx.webStartup.trustedHosts
-        # --auth-user with DSH_WEB_PASSWORD enables the browser login form.
-        login: !!js ctx.webStartup.login
 
     - id: authentication-token
       name: '@deepseek-ai/dsh-host-authentication-token'
